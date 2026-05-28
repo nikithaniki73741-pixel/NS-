@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+ 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Replace the URL below with your own background picture link */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow-x: hidden;
+            text-align: center;
+        }
+ 
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            margin: 20px;
+        }
+ 
+        h1, h2, p {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+ 
+        .clickable {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+ 
+        .clickable:hover {
+            transform: scale(1.05);
+        }
+ 
+        /* Step 1: Name */
+        #name-screen {
+            font-size: 3rem;
+            color: #ffeb3b;
+        }
+ 
+        /* Step 2: Cake & Flame */
+        #cake-screen, #letter-screen {
+            display: none;
+        }
+ 
+        .cake-container {
+            font-size: 5rem;
+            margin: 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+ 
+        .flame {
+            font-size: 2.5rem;
+            position: absolute;
+            top: -35px;
+            left: 35%;
+            animation: flicker 0.6s infinite alternate;
+        }
+ 
+        @keyframes flicker {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) cubic-bezier(0.18, 0.89, 0.32, 1.28); }
+        }
+ 
+        #cake-wish {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+ 
+        /* Step 3: Letter Icon & Letter */
+        .letter-icon {
+            font-size: 5rem;
+            margin-top: 30px;
+            display: inline-block;
+        }
+ 
+        .birthday-letter {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.6;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+ 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="container">
+        
+        <!-- STEP 1: CLICK HIS NAME -->
+        <div id="name-screen">
+            <!-- CHANGE "SUJAN💙😘" to your boyfriend's actual name -->
+            <h1 id="boyfriend-name" class="clickable" onclick="revealBirthday()">SUJAN💙😘</h1>
+        </div>
+ 
+        <!-- STEP 2: THE CAKE & FLAME -->
+        <div id="cake-screen">
+            <h2 id="birthday-heading" style="font-size: 2.5rem; color: #ff4081; margin-bottom: 20px;"></h2>
+            
+            <div class="cake-container">
+                <div id="flame" class="flame clickable" onclick="blowCandle()">🔥</div>
+                <div class="cake">🎂</div>
+            </div>
+            
+            <p id="cake-wish"></p>
+        </div>
+ 
+        <!-- STEP 3: THE LETTER -->
+        <div id="letter-screen">
+            <div id="envelope" class="letter-icon clickable" onclick="openLetter()">✉️</div>
+            
+            <div id="birthday-letter" class="birthday-letter">
+                <h3 style="color: #ff4081; margin-bottom: 15px;">My Dearest,</h3>
+                <!-- Type your beautiful letter here -->
+                <p>Happy Birthday to the most amazing person in my life! Thank you for bringing so much joy, love, and laughter into my world every single day.</p>
+                <br>
+                <p>I hope this year brings you endless happiness, success, and everything your heart desires. I love watching you chase your goals, and Im so incredibly proud to stand by your side through it all.</p>
+                <br>
+                <p>And never forget that i will always be PROUD OF YOU!
+                   Cheers to celebrating you today and always!</p>
+                <br>
+
+                <p style="text-align: right; font-weight: bold; color: #ff4081;">With all my love Always and Forever♾️💙🧿</p>
+            </div>
+        </div>
+ 
+    </div>
+ 
+    <script>
+        // Step 1 -> Step 2
+        function revealBirthday() {
+            // Hide the name screen
+            document.getElementById('name-screen').style.display = 'none';
+            
+            // Show the cake screen and set the text
+            const cakeScreen = document.getElementById('cake-screen');
+            cakeScreen.style.display = 'block';
+            document.getElementById('birthday-heading').innerText = "🎉Happy Birthday!SUJAN PA 💙🧿♾️😘🎉";
+        }
+ 
+        // Step 2 -> Step 3
+        function blowCandle() {
+            // Remove the flame emoji
+            document.getElementById('flame').style.display = 'none';
+            
+            // Show the standard wish text
+            document.getElementById('cake-wish').innerText = "✨💕 May all your dreams and wishes come true paaaa! 😘✨";
+            
+            // Delay showing the letter icon just a tiny bit for good pacing
+            setTimeout(() => {
+                document.getElementById('letter-screen').style.display = 'block';
+            }, 1000);
+        }
+ 
+        // Final Step: Open the letter
+        function openLetter() {
+            // Change the closed envelope to an open letter emoji
+            document.getElementById('envelope').innerText = "🧸";
+            // Reveal the written letter
+            document.getElementById('birthday-letter').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+ 
